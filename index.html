@@ -1,0 +1,2511 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Harvest of Hope, a planned online urban gardening and sustainable food production platform.">
+  <title>Harvest of Hope — A little room to grow</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-size: 15px;
+      --soil: #c99f37;
+      --soil-deep: #a97924;
+      --paper: #fff8e9;
+      --ink: #29251f;
+      --muted: #62594c;
+      --pink: #f29bb8;
+      --red: #bd4d3e;
+      --blue: #3158b8;
+      --green: #567d55;
+      --line: rgba(41, 37, 31, .2);
+      --serif: Helvetica, Arial, sans-serif;
+      --sans: Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 10% 12%, rgba(255,248,219,.42), transparent 35rem),
+        radial-gradient(ellipse at 90% 75%, rgba(105,67,23,.18), transparent 42rem),
+        linear-gradient(135deg, #dfc36f 0%, #c99f37 46%, #b78332 100%);
+      color: var(--ink);
+      font-family: var(--sans);
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 4px;
+    }
+
+    .site-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.15rem clamp(1rem, 3.5vw, 3.5rem);
+    }
+
+    .sdg-carousel {
+      padding: .55rem 0;
+      overflow: hidden;
+      border-block: 1px solid rgba(41,37,31,.12);
+      background: rgba(255,248,233,.72);
+    }
+
+    .sdg-marquee-window { overflow: hidden; }
+
+    .sdg-marquee-track,
+    .sdg-marquee-group {
+      display: flex;
+      width: max-content;
+      align-items: center;
+    }
+
+    .sdg-marquee-track { gap: 0; }
+    .sdg-marquee-group { gap: .55rem; padding-right: .55rem; }
+
+    .sdg-marquee-track.is-moving {
+      animation: sdg-marquee 46s linear infinite;
+    }
+
+    .sdg-marquee-track.is-moving:hover,
+    .sdg-marquee-track.is-moving:focus-within {
+      animation-play-state: paused;
+    }
+
+    .sdg-marquee-group img {
+      display: block;
+      width: 76px;
+      height: 76px;
+      flex: 0 0 76px;
+      object-fit: cover;
+    }
+
+    @keyframes sdg-marquee {
+      to { transform: translateX(-50%); }
+    }
+
+    .sdg-splash[hidden],
+    .sdg-splash-focus[hidden] { display: none; }
+
+    .sdg-splash {
+      position: fixed;
+      z-index: 1000;
+      inset: 0;
+      overflow: hidden;
+      background: #dda63a;
+      color: #fff;
+      opacity: 1;
+    }
+
+    .sdg-splash-skip {
+      position: absolute;
+      z-index: 3;
+      top: 1.25rem;
+      right: clamp(1rem, 4vw, 3rem);
+      padding: .65rem 1rem;
+      border: 1px solid rgba(255,255,255,.75);
+      border-radius: 999px;
+      background: rgba(41,37,31,.2);
+      color: #fff;
+      font: inherit;
+      font-size: .82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sdg-splash-skip:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .sdg-splash-caption {
+      position: absolute;
+      z-index: 1;
+      top: 25%;
+      left: 1rem;
+      width: calc(100% - 2rem);
+      margin: 0;
+      color: #fff;
+      font-size: clamp(1.05rem, 2.3vw, 1.8rem);
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .sdg-splash-window {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .sdg-splash-track {
+      position: absolute;
+      top: 55%;
+      left: 0;
+      display: flex;
+      width: max-content;
+      align-items: center;
+      gap: clamp(.5rem, 1.6vw, 1.25rem);
+    }
+
+    .sdg-splash-tile {
+      display: block;
+      width: clamp(58px, 8vw, 104px);
+      height: clamp(58px, 8vw, 104px);
+      flex: 0 0 clamp(58px, 8vw, 104px);
+    }
+
+    .sdg-splash-tile img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .sdg-splash-focus {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      display: grid;
+      overflow: hidden;
+      place-items: center;
+      background: #dda63a;
+    }
+
+    .sdg-splash-focus img {
+      display: block;
+      width: 88px;
+      max-width: none;
+      aspect-ratio: 1;
+      object-fit: contain;
+    }
+
+    body.sdg-splash-active { overflow: hidden; }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      color: var(--ink);
+      font-size: .79rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-decoration: none;
+    }
+
+    .mark {
+      display: grid;
+      width: 2.5rem;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid rgba(41,37,31,.35);
+      border-radius: 50%;
+      background: var(--paper);
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      color: var(--green);
+    }
+
+    .index-link {
+      padding: .8rem 1.2rem;
+      border-radius: 999px;
+      background: var(--pink);
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease;
+    }
+
+    .index-link:hover { transform: rotate(-2deg) scale(1.03); background: #ffb6cb; }
+
+    main { padding: 0 clamp(1rem, 3.5vw, 3.5rem) 4rem; }
+
+    .home-showcase {
+      display: grid;
+      max-width: 1440px;
+      grid-template-columns: minmax(0, 1fr);
+      margin: 0 auto;
+    }
+
+    .hero {
+      max-width: 1180px;
+      margin: clamp(2.2rem, 8vh, 6rem) auto 3rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(250px, .85fr);
+      align-items: center;
+      gap: clamp(2rem, 6vw, 6rem);
+    }
+
+    .eyebrow, .section-kicker {
+      margin: 0 0 .8rem;
+      color: #4c3b1e;
+      font-size: .76rem;
+      font-weight: 900;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(3rem, 6.8vw, 6.2rem);
+      line-height: .83;
+      letter-spacing: -.085em;
+    }
+
+    h1 span {
+      display: block;
+      margin: .2em 0 0 .52em;
+      color: var(--red);
+      font-family: var(--serif);
+      font-size: .69em;
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: -.07em;
+    }
+
+    .hero-copy {
+      max-width: 580px;
+      margin: 2rem 0 0;
+      font-size: clamp(1rem, 1.35vw, 1.2rem);
+      line-height: 1.5;
+    }
+
+    .hero-copy strong { font-weight: 900; }
+
+    .project-full-title {
+      max-width: 520px;
+      margin: .85rem 0 0;
+      color: #4c3b1e;
+      font-size: clamp(.85rem, 1.2vw, 1rem);
+      font-weight: 900;
+      letter-spacing: .035em;
+      line-height: 1.4;
+    }
+
+    .hero-sdg {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      margin-top: .8rem;
+      color: #4c3b1e;
+      font-size: .76rem;
+      font-weight: 900;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .hero-sdg img {
+      display: block;
+      width: 52px;
+      height: 52px;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: 1.7rem;
+    }
+
+    .button {
+      display: inline-block;
+      padding: .9rem 1.15rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      background: var(--paper);
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .button.primary { background: var(--ink); color: var(--paper); }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 6px 0 rgba(41,37,31,.18); }
+
+    .hero > div:first-child > * { animation: rise-in .65s both; }
+    .hero > div:first-child > *:nth-child(1) { animation-delay: .04s; }
+    .hero > div:first-child > *:nth-child(2) { animation-delay: .12s; }
+    .hero > div:first-child > *:nth-child(3) { animation-delay: .2s; }
+    .hero > div:first-child > *:nth-child(4) { animation-delay: .28s; }
+    .hero > div:first-child > *:nth-child(5) { animation-delay: .36s; }
+    .hero > div:first-child > *:nth-child(6) { animation-delay: .44s; }
+    .hero > div:first-child > *:nth-child(7) { animation-delay: .52s; }
+
+    .hero-photo {
+      min-width: 0;
+      margin: 0;
+      padding: .65rem;
+      border: 1px solid rgba(41,37,31,.2);
+      border-radius: 12px;
+      background: var(--paper);
+      box-shadow: 8px 10px 0 rgba(87,58,18,.12);
+      transform: rotate(.5deg);
+      animation: rise-in .8s .18s both;
+    }
+
+    .hero-photo img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1.25;
+      border: 1px solid rgba(41,37,31,.15);
+      border-radius: 7px;
+      object-fit: cover;
+      object-position: center 54%;
+    }
+
+    .hero-photo figcaption {
+      display: grid;
+      gap: .25rem;
+      padding: .75rem .35rem .15rem;
+      color: #493b26;
+      font-size: .78rem;
+      line-height: 1.4;
+    }
+
+    .hero-photo figcaption strong {
+      color: var(--ink);
+      font-size: .95rem;
+      font-weight: 900;
+    }
+
+    .intro-note {
+      max-width: 900px;
+      margin: 0 auto 4.5rem;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      border: 1px solid rgba(41,37,31,.22);
+      border-radius: 6px;
+      background: var(--paper);
+      box-shadow: 8px 10px 0 rgba(87,58,18,.12);
+      transform: rotate(-.5deg);
+    }
+
+    .intro-note h2 {
+      max-width: 760px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 3.7vw, 3rem);
+      font-weight: 400;
+      line-height: 1.05;
+    }
+
+    .intro-note p:last-child {
+      max-width: 680px;
+      margin: 1.25rem 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .index-section {
+      min-width: 0;
+      max-width: 1440px;
+      margin: 0 auto 5.5rem;
+      scroll-margin-top: 1rem;
+    }
+
+    .home-showcase .card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .index-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 0 0 1.15rem;
+    }
+
+    .index-heading h2 {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.6vw, 2.1rem);
+      letter-spacing: -.055em;
+    }
+
+    .index-heading p {
+      margin: 0;
+      color: #493b26;
+      font-size: .9rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: clamp(.55rem, 1vw, .9rem);
+    }
+
+    .index-card {
+      display: flex;
+      min-height: 96px;
+      min-width: 0;
+      flex-direction: column;
+      justify-content: center;
+      padding: .8rem;
+      border: 1px solid rgba(41,37,31,.2);
+      border-radius: 13px;
+      background: var(--paper);
+      box-shadow: 0 7px 12px rgba(70,49,17,.11);
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .index-card:nth-child(4n + 1) { --card-tilt: -1deg; transform: rotate(var(--card-tilt)); }
+    .index-card:nth-child(4n + 2) { --card-tilt: .7deg; transform: rotate(var(--card-tilt)); }
+    .index-card:nth-child(4n + 3) { --card-tilt: -.4deg; transform: rotate(var(--card-tilt)); }
+    .index-card:nth-child(4n) { --card-tilt: 1deg; transform: rotate(var(--card-tilt)); }
+    .index-card:hover {
+      z-index: 1;
+      box-shadow: 0 13px 20px rgba(70,49,17,.2);
+      transform: translateY(-5px) rotate(0);
+    }
+
+    @keyframes rise-in {
+      from { opacity: 0; translate: 0 18px; }
+      to { opacity: 1; translate: 0 0; }
+    }
+
+    @keyframes card-stomp {
+      0% { opacity: 0; translate: 0 42px; scale: .74; }
+      48% { opacity: 1; translate: 0 -10px; scale: 1.09; }
+      66% { translate: 0 8px; scale: .94; }
+      82% { translate: 0 -3px; scale: 1.025; }
+      100% { opacity: 1; translate: 0 0; scale: 1; }
+    }
+
+    @keyframes section-stomp {
+      0% { opacity: 0; translate: 0 30px; scale: .96; }
+      62% { opacity: 1; translate: 0 -7px; scale: 1.025; }
+      82% { translate: 0 2px; scale: .995; }
+      100% { opacity: 1; translate: 0 0; scale: 1; }
+    }
+
+    @keyframes chip-stomp {
+      0% { opacity: 0; translate: 0 9px; scale: .85; }
+      70% { opacity: 1; translate: 0 -3px; scale: 1.05; }
+      100% { opacity: 1; translate: 0 0; scale: 1; }
+    }
+
+    .chapter-number {
+      display: block;
+      margin: 0 0 .45rem;
+      color: var(--red);
+      font-size: .76rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+    }
+
+    .index-card h3 {
+      margin: 0;
+      font-size: clamp(.9rem, 1.05vw, 1.05rem);
+      line-height: 1.2;
+      letter-spacing: -.02em;
+    }
+
+    .story {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .story-section {
+      display: grid;
+      grid-template-columns: minmax(120px, .35fr) minmax(0, 1fr);
+      gap: clamp(1.2rem, 4vw, 4rem);
+      padding: clamp(2rem, 5vw, 4rem) 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 1rem;
+    }
+
+    .story-section > div { min-width: 0; }
+
+    .story-section > .section-kicker { padding-top: .55rem; }
+    .story-section h2 {
+      margin: 0 0 1rem;
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3.8vw, 3.1rem);
+      font-weight: 400;
+      line-height: .98;
+      letter-spacing: -.055em;
+    }
+
+    .story-section p {
+      max-width: 690px;
+      margin: .8rem 0;
+      color: #3f382e;
+      font-size: clamp(.95rem, 1.15vw, 1.05rem);
+      line-height: 1.65;
+    }
+
+    .story-section > div > ul:not(.kpi-grid):not(.outcome-grid) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      padding: 0;
+      margin: 1.35rem 0 0;
+      list-style: none;
+    }
+
+    .story-section li {
+      padding: .55rem .8rem;
+      border: 1px solid rgba(41,37,31,.3);
+      border-radius: 999px;
+      background: rgba(255,248,233,.35);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .target-note {
+      display: inline-block;
+      margin-top: .4rem;
+      padding: .45rem .7rem;
+      background: var(--pink);
+      font-size: .82rem;
+      font-weight: 900;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      transform: rotate(-1deg);
+    }
+
+    .objective-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .65rem;
+      padding: 0;
+      margin: 1.4rem 0 0;
+      list-style: none;
+      counter-reset: objectives;
+    }
+
+    .objective-list li {
+      position: relative;
+      min-height: 4.3rem;
+      padding: 1rem 1rem 1rem 3.2rem;
+      border: 1px solid rgba(41,37,31,.18);
+      border-radius: 12px;
+      background: rgba(255,248,233,.55);
+      counter-increment: objectives;
+      font-size: .96rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .objective-list li::before {
+      position: absolute;
+      top: .85rem;
+      left: .85rem;
+      color: var(--red);
+      content: counter(objectives, decimal-leading-zero);
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-style: italic;
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .8rem;
+      margin-top: 1.3rem;
+    }
+
+    .resource-card {
+      padding: 1.1rem;
+      border: 1px solid rgba(41,37,31,.18);
+      border-radius: 12px;
+      background: rgba(255,248,233,.55);
+    }
+
+    .resource-card h3 {
+      margin: 0 0 .65rem;
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+    }
+
+    .resource-card p { margin: .4rem 0; font-size: .95rem; line-height: 1.5; }
+
+    .resource-card ul, .evaluation-list {
+      display: grid;
+      gap: .4rem;
+      padding-left: 1.2rem;
+      margin: .6rem 0 0;
+      list-style: disc;
+    }
+
+    .resource-card li, .evaluation-list li {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      font-size: .95rem;
+      font-weight: 400;
+      line-height: 1.45;
+    }
+
+    .budget-table, .gantt-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .budget-table { margin-top: 1.2rem; }
+    .budget-table caption {
+      padding: 0 0 .55rem;
+      color: var(--muted);
+      font-size: .85rem;
+      text-align: left;
+    }
+
+    .budget-table th, .budget-table td {
+      padding: .7rem .75rem;
+      border-bottom: 1px solid rgba(41,37,31,.17);
+      font-size: .94rem;
+    }
+
+    .budget-table thead th {
+      background: rgba(255,248,233,.48);
+      font-size: .8rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .budget-table td:last-child, .budget-table th:last-child {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .budget-table tfoot th, .budget-table tfoot td {
+      border-top: 2px solid var(--ink);
+      border-bottom: 0;
+      font-weight: 900;
+    }
+
+    .gantt-wrap {
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: auto;
+      margin-top: 1.25rem;
+      border: 1px solid rgba(41,37,31,.2);
+      border-radius: 12px;
+      background: rgba(255,248,233,.55);
+      overscroll-behavior-inline: contain;
+    }
+
+    .gantt-table { min-width: 760px; table-layout: fixed; }
+    .gantt-table th:first-child { width: 190px; }
+    .gantt-table th, .gantt-table td {
+      padding: .6rem .65rem;
+      border-bottom: 1px solid rgba(41,37,31,.14);
+    }
+
+    .gantt-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: var(--paper);
+      font-size: .8rem;
+    }
+
+    .gantt-table tbody th {
+      font-size: .82rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(16, minmax(0, 1fr));
+      gap: 2px;
+      align-items: center;
+    }
+
+    .week-grid span:not(.week-bar) {
+      color: var(--muted);
+      font-size: .68rem;
+      text-align: center;
+    }
+
+    .gantt-table td .week-grid { min-height: 1.35rem; }
+
+    .week-bar {
+      min-height: .8rem;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: inset 0 -2px 0 rgba(41,37,31,.16);
+    }
+
+    .gantt-table tbody tr:nth-child(3n) .week-bar { background: var(--blue); }
+    .gantt-table tbody tr:nth-child(3n + 2) .week-bar { background: var(--red); }
+
+    .kpi-grid, .outcome-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .75rem;
+      padding: 0;
+      margin: 1.3rem 0 0;
+      list-style: none;
+    }
+
+    .kpi-grid li, .outcome-grid li {
+      min-height: 7rem;
+      padding: 1rem;
+      border: 1px solid rgba(41,37,31,.18);
+      border-radius: 12px;
+      background: rgba(255,248,233,.55);
+      font-size: .9rem;
+      line-height: 1.4;
+    }
+
+    .kpi-grid strong {
+      display: block;
+      margin-bottom: .35rem;
+      color: var(--red);
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .outcome-grid li { font-weight: 700; }
+
+    .kpi-heading {
+      margin: 1.6rem 0 0;
+      font-family: var(--serif);
+      font-size: clamp(1.25rem, 2.1vw, 1.7rem);
+      font-weight: 400;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .screen-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.3rem;
+    }
+
+    .journey-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .75rem;
+      margin-top: 1.3rem;
+    }
+
+    .journey-step {
+      position: relative;
+      min-width: 0;
+      padding: 1rem;
+      border: 1px solid rgba(41,37,31,.18);
+      border-radius: 12px;
+      background: var(--paper);
+      box-shadow: 0 6px 12px rgba(41,37,31,.08);
+    }
+
+    .journey-step:not(:last-child)::after {
+      position: absolute;
+      top: 1.55rem;
+      right: -.72rem;
+      z-index: 1;
+      display: grid;
+      width: 1.35rem;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid rgba(41,37,31,.15);
+      border-radius: 50%;
+      background: var(--pink);
+      content: "→";
+      font-size: .75rem;
+      font-weight: 900;
+    }
+
+    .journey-number {
+      display: block;
+      margin-bottom: .65rem;
+      color: var(--red);
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-style: italic;
+    }
+
+    .journey-step h3 {
+      margin: 0;
+      color: #304733;
+      font-family: var(--sans);
+      font-size: 1rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .journey-step p {
+      margin: .55rem 0 0;
+      color: #596356;
+      font-size: .85rem;
+      line-height: 1.5;
+    }
+
+    .journey-example {
+      display: inline-block;
+      margin-top: .75rem;
+      padding: .35rem .5rem;
+      border-radius: 99px;
+      background: #e4efdd;
+      color: #356849;
+      font-size: .74rem;
+      font-weight: 900;
+    }
+
+    .contact-links {
+      display: grid;
+      gap: .55rem;
+      margin-top: .75rem;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      width: fit-content;
+      max-width: 100%;
+      padding: .6rem .75rem;
+      border: 1px solid rgba(41,37,31,.18);
+      border-radius: 8px;
+      background: #fffefa;
+      color: #315b3d;
+      font-size: .95rem;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+      text-decoration-thickness: 1px;
+      text-underline-offset: .2em;
+    }
+
+    .source-list {
+      display: grid;
+      gap: .75rem;
+      padding: 0;
+      margin: 1.3rem 0 0;
+      list-style: none;
+      counter-reset: sources;
+    }
+
+    .source-list li {
+      display: grid;
+      grid-template-columns: 2rem minmax(0, 1fr);
+      gap: .7rem;
+      align-items: start;
+      padding: .9rem;
+      border: 1px solid rgba(41,37,31,.18);
+      border-radius: 10px;
+      background: rgba(255,248,233,.55);
+      counter-increment: sources;
+      font-size: .9rem;
+      line-height: 1.5;
+    }
+
+    .source-list li::before {
+      color: var(--red);
+      content: "[" counter(sources) "]";
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    .source-list a {
+      color: #315b3d;
+      font-weight: 800;
+      text-decoration-thickness: 1px;
+      text-underline-offset: .18em;
+      overflow-wrap: anywhere;
+    }
+
+    .source-note {
+      padding: .85rem 1rem;
+      border-left: 4px solid var(--green);
+      background: rgba(255,248,233,.38);
+      color: #514638;
+      font-size: .9rem !important;
+    }
+
+    .sdg-logo-pair {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .8rem;
+      margin: 0 0 1.4rem;
+    }
+
+    .sdg-logo-pair img {
+      display: block;
+      max-width: 100%;
+      border: 1px solid rgba(41,37,31,.12);
+      border-radius: 7px;
+      background: #fff;
+      object-fit: contain;
+    }
+
+    .sdg-horizontal-logo {
+      width: min(100%, 360px);
+      aspect-ratio: 5.7 / 1;
+    }
+
+    .sdg-goal-logo {
+      width: 96px;
+      aspect-ratio: 1;
+    }
+
+    .system-screen {
+      min-width: 0;
+      margin: 0;
+      padding: .8rem;
+      border: 1px solid rgba(41,37,31,.18);
+      border-radius: 14px;
+      background: rgba(255,248,233,.6);
+      box-shadow: 0 7px 14px rgba(41,37,31,.08);
+    }
+
+    .screen-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: .5rem;
+      margin: 0 0 .6rem;
+      color: #514638;
+      font-size: .73rem;
+      font-weight: 900;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .preview-badge {
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .screen-window {
+      overflow: hidden;
+      min-height: 245px;
+      border: 1px solid #e1dfd5;
+      border-radius: 10px;
+      background: #fffefa;
+      color: #24352b;
+      font-family: var(--sans);
+      font-size: .72rem;
+      line-height: 1.35;
+    }
+
+    .screen-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .5rem;
+      padding: .65rem .75rem;
+      border-bottom: 1px solid #e9e9df;
+      background: #fff;
+      font-size: .7rem;
+      font-weight: 900;
+    }
+
+    .screen-brand { color: #356849; letter-spacing: .03em; }
+    .screen-avatar {
+      display: grid;
+      width: 1.45rem;
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: 50%;
+      background: #f3d9a3;
+      color: #463822;
+      font-size: .62rem;
+    }
+
+    .screen-content { padding: .75rem; }
+    .screen-content h4 {
+      margin: .15rem 0 .35rem;
+      color: #263d2e;
+      font-family: var(--sans);
+      font-size: .98rem;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .screen-content p { margin: .25rem 0; color: #667267; font-size: .68rem; line-height: 1.4; }
+    .screen-overline { color: #718071 !important; font-size: .58rem !important; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    .screen-sidebar { display: grid; align-content: start; gap: .45rem; padding: .65rem .4rem; border-right: 1px solid #e9e9df; background: #f7f8f2; color: #687365; font-size: .57rem; }
+    .screen-sidebar span { padding: .35rem .25rem; border-radius: 5px; text-align: center; }
+    .screen-sidebar .current { background: #e3eddf; color: #356849; font-weight: 900; }
+    .dashboard-layout { display: grid; grid-template-columns: 58px minmax(0, 1fr); min-height: 205px; }
+    .dashboard-main { min-width: 0; padding: .65rem; }
+    .screen-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; margin: .6rem 0; }
+    .screen-metric { padding: .45rem .35rem; border: 1px solid #e8ebdf; border-radius: 7px; background: #fbfcf8; }
+    .screen-metric strong { display: block; color: #356849; font-size: .9rem; }
+    .screen-metric span { color: #748072; font-size: .55rem; }
+    .screen-plant-row { display: flex; justify-content: space-between; gap: .4rem; align-items: center; margin-top: .55rem; padding: .5rem; border-radius: 7px; background: #f6f7ef; }
+    .screen-plant-icon { display: grid; width: 1.8rem; aspect-ratio: 1; place-items: center; border-radius: 6px; background: #dce9cc; font-size: .95rem; }
+    .screen-plant-name { flex: 1; color: #334635; font-weight: 900; }
+    .screen-plant-name small { display: block; color: #768271; font-size: .58rem; font-weight: 400; }
+    .screen-tag { padding: .25rem .4rem; border-radius: 99px; background: #e5efdc; color: #386547; font-size: .57rem; font-weight: 900; white-space: nowrap; }
+
+    .screen-fields { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; margin: .65rem 0; }
+    .screen-field { padding: .5rem; border: 1px solid #e4e8df; border-radius: 7px; background: #fff; }
+    .screen-field span { display: block; color: #728071; font-size: .57rem; }
+    .screen-field strong { display: block; margin-top: .2rem; color: #304733; font-size: .68rem; }
+    .screen-action { display: inline-block; padding: .45rem .65rem; border-radius: 6px; background: #386b4a; color: #fff; font-size: .65rem; font-weight: 900; }
+    .crop-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; margin-top: .5rem; }
+    .crop-choice { display: flex; align-items: center; gap: .4rem; padding: .4rem; border: 1px solid #e7eadf; border-radius: 7px; background: #fbfcf8; }
+    .crop-choice .screen-plant-icon { width: 1.5rem; font-size: .8rem; }
+    .crop-choice strong { display: block; color: #304733; font-size: .64rem; }
+    .crop-choice small { display: block; color: #758171; font-size: .54rem; }
+
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .2rem; margin-top: .6rem; }
+    .calendar-grid span { display: grid; min-height: 1.45rem; place-items: center; border-radius: 5px; color: #566456; font-size: .58rem; }
+    .calendar-grid .weekday { min-height: 1rem; color: #879183; font-size: .52rem; font-weight: 900; }
+    .calendar-grid .task-day { background: #e4efdd; color: #2f6845; font-weight: 900; }
+    .calendar-task-list { display: grid; gap: .35rem; margin-top: .55rem; }
+    .calendar-task { display: flex; gap: .45rem; align-items: center; padding: .4rem .5rem; border-radius: 6px; background: #f5f7ef; color: #425442; font-size: .62rem; }
+    .calendar-task b { color: #3a714b; }
+
+    .growth-summary { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: .7rem; align-items: center; margin: .6rem 0; padding: .6rem; border-radius: 8px; background: #f5f7ef; }
+    .growth-illustration { display: grid; min-height: 4.2rem; place-items: center; border-radius: 7px; background: #dce9cc; font-size: 2rem; }
+    .growth-illustration span { transform: translateY(-2px); }
+    .growth-info strong { display: block; color: #304733; font-size: .75rem; }
+    .growth-info small { display: block; margin-top: .18rem; color: #758171; font-size: .58rem; }
+    .growth-bar { height: .42rem; overflow: hidden; margin-top: .5rem; border-radius: 99px; background: #e0e6dc; }
+    .growth-bar span { display: block; width: 72%; height: 100%; border-radius: inherit; background: #61915d; }
+    .growth-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; margin-top: .6rem; }
+    .growth-step { padding: .42rem; border-top: 2px solid #c8d8ba; color: #61705f; font-size: .55rem; }
+    .growth-step strong { display: block; color: #3b5f43; font-size: .6rem; }
+
+    .has-scroll-motion .story-section.is-visible .system-screen {
+      animation: card-stomp .78s cubic-bezier(.2, 1.5, .42, 1) both;
+    }
+
+    .has-scroll-motion .story-section.is-visible .system-screen:nth-child(2) { animation-delay: .08s; }
+    .has-scroll-motion .story-section.is-visible .system-screen:nth-child(3) { animation-delay: .16s; }
+    .has-scroll-motion .story-section.is-visible .system-screen:nth-child(4) { animation-delay: .24s; }
+    .has-scroll-motion .story-section.is-visible .journey-step {
+      animation: card-stomp .78s cubic-bezier(.2, 1.5, .42, 1) both;
+    }
+
+    .has-scroll-motion .story-section.is-visible .journey-step:nth-child(2) { animation-delay: .08s; }
+    .has-scroll-motion .story-section.is-visible .journey-step:nth-child(3) { animation-delay: .16s; }
+    .has-scroll-motion .story-section.is-visible .journey-step:nth-child(4) { animation-delay: .24s; }
+
+    .closing {
+      max-width: 1000px;
+      margin: 2rem auto 0;
+      padding: clamp(1.7rem, 5vw, 4rem);
+      border-radius: 9px;
+      background: var(--blue);
+      color: #fff9ed;
+      scroll-margin-top: 1rem;
+    }
+
+    .closing h2 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 4.2rem);
+      line-height: .93;
+      letter-spacing: -.075em;
+    }
+
+    .closing p {
+      max-width: 600px;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .closing .button { margin-top: .5rem; border-color: var(--paper); }
+    .closing .button:not(.primary) { color: var(--ink); }
+
+    .closing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .7rem;
+      margin-top: 1.35rem;
+    }
+
+    footer {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      max-width: 1000px;
+      margin: 2rem auto 0;
+      padding: clamp(1.3rem, 4vw, 2.5rem);
+      border: 1px solid rgba(41,37,31,.18);
+      border-radius: 10px;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .footer-info h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .footer-info p {
+      max-width: 380px;
+      font-size: .92rem;
+      line-height: 1.55;
+    }
+
+    .footer-contacts {
+      display: grid;
+      justify-items: start;
+      gap: .35rem;
+      margin-top: 1rem;
+      font-size: .88rem;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .footer-contact-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .8rem;
+      align-content: start;
+    }
+
+    .footer-contact-form label {
+      display: grid;
+      gap: .3rem;
+      color: #493b26;
+      font-size: .78rem;
+      font-weight: 900;
+    }
+
+    .footer-contact-form input,
+    .footer-contact-form select,
+    .footer-contact-form textarea {
+      width: 100%;
+      min-width: 0;
+      padding: .65rem .7rem;
+      border: 1px solid rgba(41,37,31,.24);
+      border-radius: 6px;
+      background: #fffefa;
+      color: var(--ink);
+      font: inherit;
+      font-size: .88rem;
+    }
+
+    .footer-contact-form textarea {
+      min-height: 6.5rem;
+      resize: vertical;
+    }
+
+    .footer-contact-form input:focus-visible,
+    .footer-contact-form select:focus-visible,
+    .footer-contact-form textarea:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    .footer-form-wide { grid-column: 1 / -1; }
+    .footer-contact-form .button { justify-self: start; }
+
+    .footer-form-note,
+    .footer-form-status {
+      grid-column: 1 / -1;
+      margin: 0;
+      color: var(--muted);
+      font-size: .74rem;
+      line-height: 1.45;
+    }
+
+    .footer-bottom {
+      display: flex;
+      grid-column: 1 / -1;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: .9rem;
+      border-top: 1px solid var(--line);
+      color: #493b26;
+      font-size: .78rem;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      z-index: 20;
+      inset: 0 0 auto;
+      height: 4px;
+      pointer-events: none;
+    }
+
+    .scroll-progress span {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+
+    .side-index {
+      position: fixed;
+      z-index: 20;
+      top: 50%;
+      right: .8rem;
+      transform: translateY(-50%);
+    }
+
+    .side-index summary {
+      display: flex;
+      min-height: 7rem;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .65rem;
+      padding: .8rem .55rem;
+      border: 1px solid rgba(41,37,31,.2);
+      border-radius: 999px;
+      background: var(--paper);
+      box-shadow: 0 5px 18px rgba(41,37,31,.18);
+      cursor: pointer;
+      list-style: none;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .side-index summary::-webkit-details-marker { display: none; }
+    .side-index summary:hover { transform: translateX(-3px); box-shadow: 0 8px 20px rgba(41,37,31,.22); }
+    .side-index-word {
+      color: #514638;
+      font-size: .68rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      writing-mode: vertical-rl;
+    }
+
+    .side-index-number {
+      display: grid;
+      width: 1.7rem;
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--pink);
+      color: var(--ink);
+      font-size: .7rem;
+      font-weight: 900;
+    }
+
+    .side-index-panel {
+      position: absolute;
+      top: 50%;
+      right: calc(100% + .65rem);
+      width: min(290px, calc(100vw - 5rem));
+      max-height: min(76vh, 680px);
+      padding: 1rem;
+      overflow: auto;
+      border: 1px solid rgba(41,37,31,.2);
+      border-radius: 14px;
+      background: var(--paper);
+      box-shadow: 0 10px 28px rgba(41,37,31,.2);
+      transform: translateY(-50%);
+    }
+
+    .side-index-panel h2 {
+      margin: 0 0 .8rem;
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .side-index-panel h2 span {
+      display: block;
+      margin-top: .35rem;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: .72rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .side-index-links { display: grid; gap: .2rem; }
+
+    .side-index-links a {
+      display: grid;
+      grid-template-columns: 1.65rem minmax(0, 1fr);
+      gap: .45rem;
+      align-items: center;
+      padding: .45rem .5rem;
+      border-radius: 7px;
+      color: var(--ink);
+      font-size: .76rem;
+      line-height: 1.3;
+      text-decoration: none;
+    }
+
+    .side-index-links a:hover,
+    .side-index-links a[aria-current="location"] {
+      background: #f2e5c7;
+    }
+
+    .side-index-links a[aria-current="location"] { font-weight: 900; }
+
+    .side-index-links a span:first-child {
+      color: var(--red);
+      font-family: var(--serif);
+      font-size: .9rem;
+      font-style: italic;
+    }
+
+    .side-index-progress {
+      height: 3px;
+      margin-top: .75rem;
+      overflow: hidden;
+      border-radius: 99px;
+      background: rgba(41,37,31,.12);
+    }
+
+    .reading-track {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--green);
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+
+    .index-card[aria-current="location"] {
+      outline: 3px solid var(--red);
+      outline-offset: 3px;
+      transform: translateY(-4px) rotate(0);
+    }
+
+    .scroll-word {
+      display: inline-block;
+      opacity: var(--word-opacity, 1);
+      transform: translateY(var(--word-y, 0)) scale(var(--word-scale, 1));
+      transform-origin: 50% 90%;
+    }
+
+    .intro-note h2 .scroll-word, .story-section h2 .scroll-word,
+    .closing h2 .scroll-word, .hero-copy strong .scroll-word { font-weight: 700; }
+
+    .has-scroll-motion .index-card {
+      opacity: 0;
+      translate: 0 26px;
+      scale: .9;
+    }
+
+    .has-scroll-motion .index-card.is-visible {
+      transform-origin: center bottom;
+      animation: card-stomp .78s cubic-bezier(.2, 1.5, .42, 1) both;
+      animation-delay: var(--pop-delay, 0ms);
+    }
+
+    .has-scroll-motion .intro-note,
+    .has-scroll-motion .story-section,
+    .has-scroll-motion .closing {
+      opacity: 0;
+      translate: 0 26px;
+      scale: .97;
+    }
+
+    .has-scroll-motion .intro-note.is-visible,
+    .has-scroll-motion .story-section.is-visible,
+    .has-scroll-motion .closing.is-visible {
+      animation: section-stomp .72s cubic-bezier(.2, 1.35, .42, 1) both;
+    }
+
+    .has-scroll-motion .story-section.is-visible .section-kicker {
+      animation: chip-stomp .48s .08s cubic-bezier(.2, 1.4, .42, 1) both;
+    }
+
+    .has-scroll-motion .story-section.is-visible li,
+    .has-scroll-motion .story-section.is-visible .target-note {
+      animation: chip-stomp .48s cubic-bezier(.2, 1.4, .42, 1) both;
+    }
+
+    .story-section.is-visible li:nth-child(2) { animation-delay: .06s; }
+    .story-section.is-visible li:nth-child(3) { animation-delay: .12s; }
+    .story-section.is-visible li:nth-child(4) { animation-delay: .18s; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr minmax(220px, .65fr); gap: 1.5rem; }
+      .card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 620px) {
+      .site-head { padding-top: .8rem; }
+      .wordmark { font-size: .68rem; }
+      .sdg-marquee-group img { width: 58px; height: 58px; flex-basis: 58px; }
+      .hero { grid-template-columns: 1fr; margin-top: 2.3rem; }
+      h1 { font-size: clamp(3rem, 14vw, 4.7rem); }
+      .hero-photo { max-width: 390px; margin: 0 auto; }
+      .hero-photo img { aspect-ratio: 1.2; }
+      .intro-note { margin-bottom: 3.5rem; }
+      .index-heading { align-items: start; flex-direction: column; }
+      .home-showcase .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+      .index-card { min-height: 84px; padding: .65rem; }
+      .story-section { grid-template-columns: 1fr; gap: .4rem; }
+      .story-section > .section-kicker { padding: 0; }
+      .objective-list, .resource-grid { grid-template-columns: 1fr; }
+      .screen-gallery { grid-template-columns: 1fr; }
+      .journey-grid { grid-template-columns: 1fr; }
+      .journey-step { padding-left: 3.4rem; }
+      .journey-number { position: absolute; top: .85rem; left: 1rem; }
+      .journey-step:not(:last-child)::after {
+        top: auto;
+        right: auto;
+        bottom: -.95rem;
+        left: 1.35rem;
+        content: "↓";
+      }
+      .kpi-grid, .outcome-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      footer { grid-template-columns: 1fr; }
+      .footer-contact-form { grid-template-columns: 1fr; }
+      .footer-form-wide, .footer-form-note, .footer-form-status { grid-column: 1; }
+      .footer-bottom { flex-direction: column; }
+      .side-index { top: auto; right: .55rem; bottom: .7rem; transform: none; }
+      .side-index summary {
+        min-height: 0;
+        flex-direction: row;
+        gap: .5rem;
+        padding: .55rem .7rem;
+        border-radius: 999px;
+      }
+      .side-index-word { writing-mode: horizontal-tb; }
+      .side-index-panel { top: auto; right: 0; bottom: calc(100% + .6rem); transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .sdg-marquee-track.is-moving { animation: none !important; }
+      .scroll-word { opacity: 1 !important; transform: none !important; }
+      .has-scroll-motion .index-card,
+      .has-scroll-motion .intro-note,
+      .has-scroll-motion .story-section,
+      .has-scroll-motion .closing {
+        opacity: 1 !important;
+        translate: none !important;
+        scale: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <noscript><style>.sdg-splash { display: none; } .sdg-marquee-window { overflow-x: auto; }</style></noscript>
+  <div class="sdg-splash" id="sdg-splash" role="status" aria-live="polite" aria-label="Sustainable Development Goals introduction">
+    <button class="sdg-splash-skip" id="sdg-splash-skip" type="button">Skip intro</button>
+    <p class="sdg-splash-caption" id="sdg-splash-caption">One world · 17 goals</p>
+    <div class="sdg-splash-window" aria-hidden="true">
+      <div class="sdg-splash-track" id="sdg-splash-track"></div>
+    </div>
+    <div class="sdg-splash-focus" id="sdg-splash-focus" hidden>
+      <img id="sdg-splash-focus-image" alt="United Nations Sustainable Development Goal 2: Zero Hunger">
+    </div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-fill"></span></div>
+  <details class="side-index" id="side-index" hidden>
+    <summary aria-label="Open chapter navigation">
+      <span class="side-index-word">INDEX</span>
+      <span class="side-index-number" id="reading-number">00</span>
+    </summary>
+    <div class="side-index-panel">
+      <h2>Navigate the story<span id="reading-label">Start reading</span></h2>
+      <nav class="side-index-links" id="side-index-links" aria-label="Story chapters"></nav>
+      <div class="side-index-progress" aria-hidden="true"><span class="reading-track" id="reading-progress-fill"></span></div>
+    </div>
+  </details>
+  <header class="site-head" id="top">
+    <a class="wordmark" href="#top" aria-label="Harvest of Hope home">
+      <span class="mark" aria-hidden="true">h.</span>
+      <span>HARVEST OF HOPE</span>
+    </a>
+    <a class="index-link" href="#index">index <span aria-hidden="true">↘</span></a>
+  </header>
+
+  <section class="sdg-carousel" role="region" aria-label="The 17 Sustainable Development Goals">
+    <p class="visually-hidden">Explore all 17 United Nations Sustainable Development Goals.</p>
+    <div class="sdg-marquee-window">
+      <div class="sdg-marquee-track" id="sdg-marquee-track">
+        <div class="sdg-marquee-group" id="sdg-marquee-group">
+          <img class="sdg-carousel-item" src="sdg-icons/E-WEB-Goal-01.png" alt="Goal 1: No Poverty" title="Goal 1: No Poverty" decoding="async">
+          <img class="sdg-carousel-item" src="sdg-icons/E-WEB-Goal-02.png" alt="Goal 2: Zero Hunger" title="Goal 2: Zero Hunger" decoding="async">
+          <img class="sdg-carousel-item" src="sdg-icons/E-WEB-Goal-03.png" alt="Goal 3: Good Health and Well-Being" title="Goal 3: Good Health and Well-Being" decoding="async">
+          <img class="sdg-carousel-item" src="sdg-icons/E-WEB-Goal-04.png" alt="Goal 4: Quality Education" title="Goal 4: Quality Education" decoding="async">
+          <img class="sdg-carousel-item" src="sdg-icons/E-WEB-Goal-05.png" alt="Goal 5: Gender Equality" title="Goal 5: Gender Equality" decoding="async">
+          <img class="sdg-carousel-item" src="sdg-icons/E-WEB-Goal-06.png" alt="Goal 6: Clean Water and Sanitation" title="Goal 6: Clean Water and Sanitation" decoding="async">
+          <img class="sdg-carousel-item" src="sdg-icons/E-WEB-Goal-07.png" alt="Goal 7: Affordable and Clean Energy" title="Goal 7: Affordable and Clean Energy" decoding="async">
+          <img class="sdg-carousel-item" src="sdg-icons/E-WEB-Goal-08.png" alt="Goal 8: Decent Work and Economic Growth" title="Goal 8: Decent Work and Economic Growth" decoding="async">
+          <img class="sdg-carousel-item" src="sdg-icons/E-WEB-Goal-09.png" alt="Goal 9: Industry, Innovation and Infrastructure" title="Goal 9: Industry, Innovation and Infrastructure" decoding="async">
+          <img class="sdg-carousel-item" src="sdg-icons/E-WEB-Goal-10.png" alt="Goal 10: Reduced Inequalities" title="Goal 10: Reduced Inequalities" decoding="async">
+          <img class="sdg-carousel-item" src="sdg-icons/E-WEB-Goal-11.png" alt="Goal 11: Sustainable Cities and Communities" title="Goal 11: Sustainable Cities and Communities" decoding="async">
+          <img class="sdg-carousel-item" src="sdg-icons/E-WEB-Goal-12.png" alt="Goal 12: Responsible Consumption and Production" title="Goal 12: Responsible Consumption and Production" decoding="async">
+          <img class="sdg-carousel-item" src="sdg-icons/E-WEB-Goal-13.png" alt="Goal 13: Climate Action" title="Goal 13: Climate Action" decoding="async">
+          <img class="sdg-carousel-item" src="sdg-icons/E-WEB-Goal-14.png" alt="Goal 14: Life Below Water" title="Goal 14: Life Below Water" decoding="async">
+          <img class="sdg-carousel-item" src="sdg-icons/E-WEB-Goal-15.png" alt="Goal 15: Life on Land" title="Goal 15: Life on Land" decoding="async">
+          <img class="sdg-carousel-item" src="sdg-icons/E-WEB-Goal-16.png" alt="Goal 16: Peace, Justice and Strong Institutions" title="Goal 16: Peace, Justice and Strong Institutions" decoding="async">
+          <img class="sdg-carousel-item" src="sdg-icons/E-WEB-Goal-17.png" alt="Goal 17: Partnerships for the Goals" title="Goal 17: Partnerships for the Goals" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="home-showcase">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Harvest of Hope · Urban gardening · Philippines</p>
+        <h1 id="page-title">Harvest <span>of Hope</span></h1>
+        <p class="project-full-title">An Online Urban Gardening and Sustainable Food Production Platform</p>
+        <div class="hero-sdg">
+          <img src="sdg-wheel.png" alt="United Nations Sustainable Development Goals color wheel">
+          <span>SDG 2 · Zero Hunger</span>
+        </div>
+        <p class="hero-copy"><strong>A garden doesn't need a field.</strong> It needs a little room, a little knowledge, and a reason to begin.</p>
+        <p class="hero-copy">Harvest of Hope is a planned online platform to help urban households grow vegetables and herbs with sustainable methods made for small spaces.</p>
+        <div class="hero-links">
+          <a class="button primary" href="#story">Read the story <span aria-hidden="true">↓</span></a>
+          <a class="button" href="#index">See the project <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img src="harvest-of-hope-garden.png" alt="A lush tropical garden with a stone path through the lawn, flowering plants, shrubs, and a fountain.">
+        <figcaption>
+          <strong>Food growing starts with the space at hand.</strong>
+          <span>Harvest of Hope brings that spirit into the small spaces of urban homes.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="index-section" id="index" aria-labelledby="index-title">
+      <div class="index-heading">
+        <div>
+          <p class="section-kicker">A field guide to the idea</p>
+          <h2 id="index-title">Pick a card. Find your way in.</h2>
+        </div>
+        <p>Seventeen little chapters ↓</p>
+      </div>
+      <nav class="card-grid" aria-label="Project story index">
+        <a class="index-card" href="#challenge">
+          <span class="chapter-number">01</span><h3>The urban challenge</h3>
+        </a>
+        <a class="index-card" href="#sdg">
+          <span class="chapter-number">02</span><h3>SDG 2 · Target 2.4</h3>
+        </a>
+        <a class="index-card" href="#vision">
+          <span class="chapter-number">03</span><h3>The vision</h3>
+        </a>
+        <a class="index-card" href="#objectives">
+          <span class="chapter-number">04</span><h3>What we aim to do</h3>
+        </a>
+        <a class="index-card" href="#idea">
+          <span class="chapter-number">05</span><h3>The system concept</h3>
+        </a>
+        <a class="index-card" href="#methods">
+          <span class="chapter-number">06</span><h3>Growing in small spaces</h3>
+        </a>
+        <a class="index-card" href="#guidance">
+          <span class="chapter-number">07</span><h3>What the platform offers</h3>
+        </a>
+        <a class="index-card" href="#screens">
+          <span class="chapter-number">08</span><h3>System screen previews</h3>
+        </a>
+        <a class="index-card" href="#journey">
+          <span class="chapter-number">09</span><h3>One garden, step by step</h3>
+        </a>
+        <a class="index-card" href="#resources">
+          <span class="chapter-number">10</span><h3>Tools, spaces &amp; people</h3>
+        </a>
+        <a class="index-card" href="#budget">
+          <span class="chapter-number">11</span><h3>Project budget</h3>
+        </a>
+        <a class="index-card" href="#timeline">
+          <span class="chapter-number">12</span><h3>The 16-week Gantt</h3>
+        </a>
+        <a class="index-card" href="#monitoring">
+          <span class="chapter-number">13</span><h3>Monitoring &amp; evaluation</h3>
+        </a>
+        <a class="index-card" href="#goals">
+          <span class="chapter-number">14</span><h3>Expected outcomes</h3>
+        </a>
+        <a class="index-card" href="#audience">
+          <span class="chapter-number">15</span><h3>Who it’s for</h3>
+        </a>
+        <a class="index-card" href="#team-contact">
+          <span class="chapter-number">16</span><h3>Team &amp; contact</h3>
+        </a>
+        <a class="index-card" href="#sources">
+          <span class="chapter-number">17</span><h3>Sources &amp; further reading</h3>
+        </a>
+      </nav>
+    </section>
+    </div>
+
+    <aside class="intro-note">
+      <p class="section-kicker">A note from the project</p>
+      <h2>More than growing a plant. Growing a little more possibility.</h2>
+      <p>In crowded cities, food can feel far removed from the people who eat it. Harvest of Hope centers on a friendly digital starting point: practical guidance that helps households make use of the space, time, and resources they have.</p>
+    </aside>
+
+    <article class="story" id="story">
+      <section class="story-section" id="challenge">
+        <p class="section-kicker">01 · The urban challenge</p>
+        <div>
+          <h2>City life leaves little room for a field.</h2>
+          <p>Urban communities in the Philippines have limited opportunities to produce their own food. Households may have little space to grow, limited gardening knowledge or resources, and a heavy dependence on commercial food markets as prices rise.</p>
+          <p>Rapid urbanization replaces agricultural land with housing, businesses, and infrastructure. Climate change, declining soil quality, flooding, and extreme weather add further pressure to food production. Although container, vertical, rooftop, and hydroponic gardening can help, many residents lack practical guidance and access to resources.</p>
+        </div>
+      </section>
+
+      <section class="story-section" id="sdg">
+        <p class="section-kicker">02 · SDG 2 · Target 2.4</p>
+        <div>
+          <div class="sdg-logo-pair" role="group" aria-label="United Nations Sustainable Development Goals and Goal 2 logos">
+            <img class="sdg-horizontal-logo" src="sdg-logo-horizontal.png" alt="Sustainable Development Goals logo">
+            <img class="sdg-goal-logo" src="sdg-goal-2-zero-hunger.png" alt="Sustainable Development Goal 2: Zero Hunger">
+          </div>
+          <h2>Growing food connects to a bigger goal.</h2>
+          <p><strong>Selected Sustainable Development Goal:</strong> SDG 2 — Zero Hunger, to end hunger, achieve food security and improved nutrition, and promote sustainable agriculture.</p>
+          <p><strong>Selected target:</strong> Target 2.4 — sustainable food production and resilient agricultural practices. This target focuses on:</p>
+          <ul aria-label="SDG Target 2.4 focus areas">
+            <li>Increasing agricultural productivity</li>
+            <li>Protecting ecosystems</li>
+            <li>Improving soil quality</li>
+            <li>Strengthening resilience to climate change, droughts, floods, and other disasters</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="story-section" id="vision">
+        <p class="section-kicker">03 · The project vision</p>
+        <div>
+          <h2>Help every household find room to grow.</h2>
+          <p>Harvest of Hope aims to empower urban communities to grow their own food through sustainable gardening practices and digital technology—fostering food security, environmental stewardship, and community resilience.</p>
+        </div>
+      </section>
+
+      <section class="story-section" id="objectives">
+        <p class="section-kicker">04 · Project objectives</p>
+        <div>
+          <h2>What this project sets out to do.</h2>
+          <p><strong>General objective:</strong> Develop an online platform that promotes sustainable urban agriculture and supports food security among urban communities.</p>
+          <ol class="objective-list">
+            <li>Educate urban households on sustainable food production methods.</li>
+            <li>Promote container, vertical, and rooftop gardening practices.</li>
+            <li>Provide accessible gardening guides and learning materials.</li>
+            <li>Help families produce fresh and nutritious food at home.</li>
+            <li>Reduce dependence on commercial food sources.</li>
+            <li>Encourage environmentally sustainable agricultural practices.</li>
+            <li>Create a digital community for sharing urban gardening experiences.</li>
+            <li>Support SDG 2, particularly Target 2.4.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="story-section" id="idea">
+        <p class="section-kicker">05 · The Harvest of Hope system</p>
+        <div>
+          <h2>Make the first step feel possible.</h2>
+          <p><strong>Harvest of Hope: An Online Urban Gardening and Sustainable Food Production Platform</strong> is a planned web-based learning and support system. It is designed to help households begin with what they have—not wait for a perfect garden or a bigger space.</p>
+          <p>The system is planned to bring practical learning, garden planning, and community tools together. The tools described here belong to Harvest of Hope; this page introduces the project.</p>
+        </div>
+      </section>
+
+      <section class="story-section" id="methods">
+        <p class="section-kicker">06 · Grow where you are</p>
+        <div>
+          <h2>A window ledge can be a beginning.</h2>
+          <p>The project focuses on sustainable approaches that can work in compact urban settings. The right method depends on the space, sunlight, and resources available to each household.</p>
+          <ul aria-label="Gardening approaches">
+            <li>Container gardening</li><li>Vertical gardening</li><li>Rooftop gardening</li><li>Hydroponics</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="story-section" id="guidance">
+        <p class="section-kicker">07 · System features</p>
+        <div>
+          <h2>Useful advice, from seed to harvest.</h2>
+          <p>The planned system is intended to bring these features together:</p>
+          <ul aria-label="Planned system features">
+            <li>Gardening tutorials, video lessons, and step-by-step guides</li>
+            <li>Crop recommendations based on space, sunlight, and budget</li>
+            <li>Planting schedules and watering, fertilizer, and harvest reminders</li>
+            <li>Community questions, shared experiences, and garden photos</li>
+            <li>Progress tracking for crops, growth, and harvest history</li>
+          </ul>
+          <p>These features belong to the planned Harvest of Hope system, not this presentation website.</p>
+        </div>
+      </section>
+
+      <section class="story-section" id="screens">
+        <p class="section-kicker">08 · A look inside the system</p>
+        <div>
+          <h2>Small previews of a gardener’s digital companion.</h2>
+          <p>These screen concepts show how the planned tools could come together—from a personal garden dashboard to crop suggestions, care reminders, and growth tracking.</p>
+          <div class="screen-gallery">
+            <figure class="system-screen">
+              <figcaption class="screen-caption"><span>01 · Garden dashboard</span><span class="preview-badge">Screen concept</span></figcaption>
+              <div class="screen-window" role="img" aria-label="Illustrative dashboard with garden overview, sample care tasks, and a pechay progress card">
+                <div class="screen-topbar">
+                  <span class="screen-brand">harvest / hope</span>
+                  <span>My garden</span>
+                  <span class="screen-avatar" aria-hidden="true">AM</span>
+                </div>
+                <div class="dashboard-layout">
+                  <div class="screen-sidebar" aria-hidden="true"><span class="current">Home</span><span>Garden</span><span>Learn</span><span>Calendar</span></div>
+                  <div class="dashboard-main">
+                    <p class="screen-overline">Your growing corner</p>
+                    <h4>Good morning, Ana.</h4>
+                    <p>Here’s what’s happening in your garden.</p>
+                    <div class="screen-metrics">
+                      <div class="screen-metric"><strong>3</strong><span>Growing</span></div>
+                      <div class="screen-metric"><strong>2</strong><span>Care tasks</span></div>
+                      <div class="screen-metric"><strong>1</strong><span>To harvest</span></div>
+                    </div>
+                    <div class="screen-plant-row"><span class="screen-plant-icon" aria-hidden="true">🌱</span><span class="screen-plant-name">Pechay<small>Week 3 · looking leafy</small></span><span class="screen-tag">Growing</span></div>
+                  </div>
+                </div>
+              </div>
+            </figure>
+
+            <figure class="system-screen">
+              <figcaption class="screen-caption"><span>02 · Crop recommendations</span><span class="preview-badge">Screen concept</span></figcaption>
+              <div class="screen-window" role="img" aria-label="Illustrative crop finder with sample space, sunlight, and budget inputs and suggested crops">
+                <div class="screen-topbar"><span class="screen-brand">Find your first crop</span><span class="screen-avatar" aria-hidden="true">?</span></div>
+                <div class="screen-content">
+                  <p class="screen-overline">Tell us about your space</p>
+                  <h4>A good fit starts here.</h4>
+                  <div class="screen-fields">
+                    <div class="screen-field"><span>Available space</span><strong>Small balcony</strong></div>
+                    <div class="screen-field"><span>Daily sunlight</span><strong>4–6 hours</strong></div>
+                    <div class="screen-field"><span>Starting budget</span><strong>₱500</strong></div>
+                    <div class="screen-field"><span>Growing style</span><strong>Containers</strong></div>
+                  </div>
+                  <span class="screen-action">Suggested for your space</span>
+                  <div class="crop-options">
+                    <div class="crop-choice"><span class="screen-plant-icon" aria-hidden="true">🌿</span><span><strong>Pechay</strong><small>Good fit</small></span></div>
+                    <div class="crop-choice"><span class="screen-plant-icon" aria-hidden="true">🥬</span><span><strong>Lettuce</strong><small>Good fit</small></span></div>
+                    <div class="crop-choice"><span class="screen-plant-icon" aria-hidden="true">🍅</span><span><strong>Tomatoes</strong><small>Try with sun</small></span></div>
+                    <div class="crop-choice"><span class="screen-plant-icon" aria-hidden="true">🌱</span><span><strong>Herbs</strong><small>Small-space pick</small></span></div>
+                  </div>
+                </div>
+              </div>
+            </figure>
+
+            <figure class="system-screen">
+              <figcaption class="screen-caption"><span>03 · Gardening calendar</span><span class="preview-badge">Screen concept</span></figcaption>
+              <div class="screen-window" role="img" aria-label="Illustrative month calendar with sample watering and feeding reminders">
+                <div class="screen-topbar"><span class="screen-brand">Garden calendar</span><span>Sample month · June</span></div>
+                <div class="screen-content">
+                  <h4>Little reminders, right on time.</h4>
+                  <p>Planting and care dates for your garden.</p>
+                  <div class="calendar-grid" aria-hidden="true">
+                    <span class="weekday">M</span><span class="weekday">T</span><span class="weekday">W</span><span class="weekday">T</span><span class="weekday">F</span><span class="weekday">S</span><span class="weekday">S</span>
+                    <span>1</span><span>2</span><span class="task-day">3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+                    <span>8</span><span class="task-day">9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
+                    <span class="task-day">15</span><span>16</span><span>17</span><span>18</span><span>19</span><span class="task-day">20</span><span>21</span>
+                    <span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
+                  </div>
+                  <div class="calendar-task-list">
+                    <div class="calendar-task"><b>Today</b><span>Water pechay seedlings</span></div>
+                    <div class="calendar-task"><b>Tomorrow</b><span>Check soil and add compost</span></div>
+                  </div>
+                </div>
+              </div>
+            </figure>
+
+            <figure class="system-screen">
+              <figcaption class="screen-caption"><span>04 · Garden progress</span><span class="preview-badge">Screen concept</span></figcaption>
+              <div class="screen-window" role="img" aria-label="Illustrative progress tracker for a pechay plant with a sample growth bar and milestones">
+                <div class="screen-topbar"><span class="screen-brand">My garden · Pechay</span><span class="screen-tag">Growing</span></div>
+                <div class="screen-content">
+                  <p class="screen-overline">Your progress</p>
+                  <h4>Look how far it’s grown.</h4>
+                  <div class="growth-summary">
+                    <div class="growth-illustration" aria-hidden="true">
+                      <svg viewBox="0 0 70 70" width="54" height="54">
+                        <path d="M34 50V25m0 14C16 39 15 26 22 22c7-4 12 3 12 17m0-7c12-18 25-13 24-4-1 8-12 10-24 4" fill="none" stroke="#47764d" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M20 49h30l-4 12H24z" fill="#d97850"/>
+                        <path d="M17 49h36v5H17z" fill="#eea17a"/>
+                      </svg>
+                    </div>
+                    <div class="growth-info"><strong>Pechay · Week 3</strong><small>Estimated growth progress</small><div class="growth-bar"><span></span></div><small>72% · Sample progress</small></div>
+                  </div>
+                  <p class="screen-overline">Garden milestones</p>
+                  <div class="growth-steps">
+                    <div class="growth-step"><strong>Week 1</strong>Seeds planted</div>
+                    <div class="growth-step"><strong>Week 2</strong>First sprouts</div>
+                    <div class="growth-step"><strong>Week 3</strong>Leaves growing</div>
+                  </div>
+                </div>
+              </div>
+            </figure>
+          </div>
+          <p class="target-note">Illustrative screens · sample data · not a live system</p>
+        </div>
+      </section>
+
+      <section class="story-section" id="journey">
+        <p class="section-kicker">09 · A gardener’s journey</p>
+        <div>
+          <h2>From a small space to a growing harvest.</h2>
+          <p>Here’s one simple example of how a household could use the Harvest of Hope system:</p>
+          <div class="journey-grid" aria-label="Example journey through the Harvest of Hope system">
+            <article class="journey-step">
+              <span class="journey-number">01</span>
+              <h3>Describe your space</h3>
+              <p>Enter the space you have, how much sunlight it gets, and your gardening budget.</p>
+              <span class="journey-example">Balcony · 4–6 hours sun · ₱500</span>
+            </article>
+            <article class="journey-step">
+              <span class="journey-number">02</span>
+              <h3>Find crops that fit</h3>
+              <p>Explore crop suggestions matched to your space, sunlight, and budget.</p>
+              <span class="journey-example">Pechay · lettuce · herbs</span>
+            </article>
+            <article class="journey-step">
+              <span class="journey-number">03</span>
+              <h3>Follow a guide and calendar</h3>
+              <p>Use a step-by-step growing guide and keep up with planting and care reminders.</p>
+              <span class="journey-example">Plant · water · feed</span>
+            </article>
+            <article class="journey-step">
+              <span class="journey-number">04</span>
+              <h3>Track your garden’s growth</h3>
+              <p>Record progress as your plants grow, then keep a history of your harvests.</p>
+              <span class="journey-example">Sprout → leaves → harvest</span>
+            </article>
+          </div>
+          <p class="target-note">Illustrative user journey · planned system experience</p>
+        </div>
+      </section>
+
+      <section class="story-section" id="resources">
+        <p class="section-kicker">10 · Technology and resources</p>
+        <div>
+          <h2>The system needs tools, infrastructure, and a team.</h2>
+          <p>The project plan identifies the technology and people needed to design, build, test, and maintain Harvest of Hope.</p>
+          <div class="resource-grid">
+            <section class="resource-card" aria-labelledby="tech-title">
+              <h3 id="tech-title">Technology</h3>
+              <p><strong>Front end</strong><br>HTML5, CSS3, Bootstrap, JavaScript</p>
+              <p><strong>Back end</strong><br>ASP.NET Core (.NET 8), C#</p>
+              <p><strong>Database</strong><br>SQL Server</p>
+              <p><strong>Development tools</strong><br>Visual Studio 2022, GitHub, Figma</p>
+            </section>
+            <section class="resource-card" aria-labelledby="infrastructure-title">
+              <h3 id="infrastructure-title">Infrastructure</h3>
+              <ul>
+                <li>Development laptop or PC and internet connection</li>
+                <li>Domain name and web hosting</li>
+                <li>Cloud database hosting</li>
+                <li>SSL certificate</li>
+              </ul>
+            </section>
+            <section class="resource-card" aria-labelledby="people-title">
+              <h3 id="people-title">People and responsibilities</h3>
+              <ul>
+                <li><strong>Project manager:</strong> oversees project activities</li>
+                <li><strong>Web developer:</strong> develops the website</li>
+                <li><strong>Content researcher:</strong> creates learning materials</li>
+                <li><strong>QA tester:</strong> conducts testing</li>
+                <li><strong>System administrator:</strong> deployment and maintenance</li>
+              </ul>
+            </section>
+            <section class="resource-card" aria-labelledby="delivery-title">
+              <h3 id="delivery-title">Online delivery</h3>
+              <p>Domain, hosting, cloud database, and SSL are included in the project budget. The system also requires deployment and ongoing maintenance.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="story-section" id="budget">
+        <p class="section-kicker">11 · Project budget</p>
+        <div>
+          <h2>A modest budget for a first harvest.</h2>
+          <p>The planned project budget is <strong>₱11,000</strong>.</p>
+          <table class="budget-table">
+            <caption>Estimated project costs in Philippine pesos</caption>
+            <thead><tr><th scope="col">Item</th><th scope="col">Cost</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Domain name</th><td>₱800</td></tr>
+              <tr><th scope="row">Web hosting</th><td>₱2,500</td></tr>
+              <tr><th scope="row">Cloud database hosting</th><td>₱1,500</td></tr>
+              <tr><th scope="row">SSL certificate</th><td>₱500</td></tr>
+              <tr><th scope="row">Internet expenses</th><td>₱1,500</td></tr>
+              <tr><th scope="row">Content development materials</th><td>₱1,000</td></tr>
+              <tr><th scope="row">Documentation and printing</th><td>₱700</td></tr>
+              <tr><th scope="row">User testing and evaluation</th><td>₱1,000</td></tr>
+              <tr><th scope="row">Contingency fund</th><td>₱1,500</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Total estimated budget</th><td>₱11,000</td></tr></tfoot>
+          </table>
+        </div>
+      </section>
+
+      <section class="story-section" id="timeline">
+        <p class="section-kicker">12 · 16-week Gantt chart</p>
+        <div>
+          <h2>A clear path from planning to presentation.</h2>
+          <p>This Gantt chart shows the planned 16-week schedule. Use it to monitor task timing and compare planned work with progress reports and the task checklist.</p>
+          <div class="gantt-wrap" role="region" aria-label="Scrollable 16-week project Gantt chart" tabindex="0">
+            <table class="gantt-table">
+              <caption class="visually-hidden">Harvest of Hope planned 16-week project schedule</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Activity</th>
+                  <th scope="col">
+                    <span class="visually-hidden">Project week</span>
+                    <div class="week-grid" aria-hidden="true">
+                      <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+                      <span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span>
+                    </div>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Project planning</th><td><div class="week-grid"><span class="week-bar" role="img" aria-label="Weeks 1 to 2" style="grid-column:1 / 3"></span></div></td></tr>
+                <tr><th scope="row">Requirements gathering</th><td><div class="week-grid"><span class="week-bar" role="img" aria-label="Weeks 1 to 3" style="grid-column:1 / 4"></span></div></td></tr>
+                <tr><th scope="row">System design</th><td><div class="week-grid"><span class="week-bar" role="img" aria-label="Weeks 2 to 4" style="grid-column:2 / 5"></span></div></td></tr>
+                <tr><th scope="row">Database design</th><td><div class="week-grid"><span class="week-bar" role="img" aria-label="Weeks 3 to 4" style="grid-column:3 / 5"></span></div></td></tr>
+                <tr><th scope="row">UI/UX design</th><td><div class="week-grid"><span class="week-bar" role="img" aria-label="Weeks 4 to 5" style="grid-column:4 / 6"></span></div></td></tr>
+                <tr><th scope="row">Content preparation</th><td><div class="week-grid"><span class="week-bar" role="img" aria-label="Weeks 4 to 6" style="grid-column:4 / 7"></span></div></td></tr>
+                <tr><th scope="row">Web development</th><td><div class="week-grid"><span class="week-bar" role="img" aria-label="Weeks 4 to 9" style="grid-column:4 / 10"></span></div></td></tr>
+                <tr><th scope="row">Testing</th><td><div class="week-grid"><span class="week-bar" role="img" aria-label="Weeks 7 to 10" style="grid-column:7 / 11"></span></div></td></tr>
+                <tr><th scope="row">Deployment</th><td><div class="week-grid"><span class="week-bar" role="img" aria-label="Weeks 11 to 12" style="grid-column:11 / 13"></span></div></td></tr>
+                <tr><th scope="row">Documentation</th><td><div class="week-grid"><span class="week-bar" role="img" aria-label="Weeks 8 to 13" style="grid-column:8 / 14"></span></div></td></tr>
+                <tr><th scope="row">Evaluation</th><td><div class="week-grid"><span class="week-bar" role="img" aria-label="Weeks 14 to 15" style="grid-column:14 / 16"></span></div></td></tr>
+                <tr><th scope="row">Final presentation</th><td><div class="week-grid"><span class="week-bar" role="img" aria-label="Weeks 15 to 16" style="grid-column:15 / 17"></span></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="target-note">Planned schedule · 16 weeks</p>
+        </div>
+      </section>
+
+      <section class="story-section" id="monitoring">
+        <p class="section-kicker">13 · Monitoring and evaluation</p>
+        <div>
+          <h2>Keep track of progress. Learn from the results.</h2>
+          <div class="resource-grid">
+            <section class="resource-card" aria-labelledby="monitoring-tools-title">
+              <h3 id="monitoring-tools-title">Monitoring tools</h3>
+              <p>The Gantt chart above is the schedule-monitoring tool. Progress is also tracked with:</p>
+              <ul>
+                <li>Progress reports</li>
+                <li>Task completion checklist</li>
+                <li>Website analytics</li>
+                <li>User registration reports</li>
+              </ul>
+            </section>
+            <section class="resource-card" aria-labelledby="evaluation-tools-title">
+              <h3 id="evaluation-tools-title">Evaluation tools</h3>
+              <ul class="evaluation-list">
+                <li>User satisfaction survey</li>
+                <li>Website usability testing</li>
+                <li>Knowledge assessment questionnaire</li>
+                <li>Project impact assessment</li>
+              </ul>
+            </section>
+          </div>
+          <h3 class="kpi-heading">Project performance targets</h3>
+          <ul class="kpi-grid">
+            <li><strong>100+</strong>Registered users</li>
+            <li><strong>200+</strong>Learning modules completed</li>
+            <li><strong>150+</strong>Gardening plans created</li>
+            <li><strong>85%</strong>User satisfaction rating</li>
+            <li><strong>50+</strong>Community forum posts</li>
+            <li><strong>95%</strong>Website uptime</li>
+          </ul>
+          <p class="target-note">Future project targets · not current results</p>
+        </div>
+      </section>
+
+      <section class="story-section" id="goals">
+        <p class="section-kicker">14 · Expected outcomes</p>
+        <div>
+          <h2>Start with learning. Grow from there.</h2>
+          <p>Harvest of Hope aims to contribute to:</p>
+          <ul class="outcome-grid">
+            <li>Increased awareness of sustainable urban agriculture</li>
+            <li>Greater adoption of container and vertical gardening</li>
+            <li>Improved household food production</li>
+            <li>Enhanced food security among participating households</li>
+            <li>Increased community involvement in urban farming</li>
+            <li>Progress toward SDG 2 Target 2.4</li>
+          </ul>
+          <p class="target-note">Expected impact · goals, not measured results</p>
+        </div>
+      </section>
+
+      <section class="story-section" id="audience">
+        <p class="section-kicker">15 · Who it’s for</p>
+        <div>
+          <h2>For people ready to grow, wherever they live.</h2>
+          <p>Harvest of Hope is intended for urban households in the Philippines—especially people with limited gardening space who want practical guidance to start growing fresh food at home.</p>
+          <ul aria-label="Intended Harvest of Hope users">
+            <li>Households with balconies, rooftops, patios, or just a few containers</li>
+            <li>Beginners looking for clear, step-by-step gardening guidance</li>
+            <li>Families interested in growing fresh vegetables and herbs at home</li>
+            <li>Urban gardeners who want to learn from and share with others</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="story-section" id="team-contact">
+        <p class="section-kicker">16 · Team and contact</p>
+        <div>
+          <h2>Meet the people behind Harvest of Hope.</h2>
+          <p>Here are the project members and the roles needed to develop and maintain the system.</p>
+          <div class="resource-grid">
+            <section class="resource-card" aria-labelledby="team-members-title">
+              <h3 id="team-members-title">Project team members</h3>
+              <ul>
+                <li>Chris Boen Magbuhos</li>
+                <li>Iram Azul</li>
+                <li>John Isaac Gonda</li>
+                <li>John Edward Alivio</li>
+              </ul>
+            </section>
+            <section class="resource-card" aria-labelledby="team-roles-title">
+              <h3 id="team-roles-title">Project roles</h3>
+              <ul>
+                <li>Project Manager</li>
+                <li>Web Developer</li>
+                <li>Content Researcher</li>
+                <li>Quality Assurance Tester</li>
+                <li>System Administrator</li>
+              </ul>
+            </section>
+            <section class="resource-card" aria-labelledby="team-contact-title">
+              <h3 id="team-contact-title">Contact the project team</h3>
+              <p>For questions, ways to get involved, or to reach the site administrator, contact the team:</p>
+              <div class="contact-links">
+                <a class="contact-link" href="mailto:pr@harvestofhope.com">✉ pr@harvestofhope.com</a>
+                <a class="contact-link" href="tel:09558736876">☎ 0955 873 6876</a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="story-section" id="sources">
+        <p class="section-kicker">17 · Sources and further reading</p>
+        <div>
+          <h2>Read the sources behind the project.</h2>
+          <p>These references support the SDG 2 framing and the household gardening context used on this site.</p>
+          <ol class="source-list">
+            <li>
+              <div><a href="https://sdgs.un.org/goals/goal2" target="_blank" rel="noopener noreferrer">United Nations. Goal 2: End hunger, achieve food security and improved nutrition and promote sustainable agriculture.</a> Official SDG overview, including Target 2.4.</div>
+            </li>
+            <li>
+              <div><a href="https://unstats.un.org/sdgs/metadata/?Text=&amp;Goal=2&amp;Target=2.4" target="_blank" rel="noopener noreferrer">United Nations Statistics Division. SDG indicator metadata: Goal 2, Target 2.4.</a> Official wording for Target 2.4 and its indicator.</div>
+            </li>
+            <li>
+              <div><a href="https://www.fao.org/3/i3556e/i3556e.pdf" target="_blank" rel="noopener noreferrer">Food and Agriculture Organization of the United Nations. (2014). <em>A Vegetable Garden for All</em> (5th ed.).</a> A practical family horticulture manual that includes guidance relevant to urban and peri-urban families with small plots.</div>
+            </li>
+          </ol>
+          <p class="source-note"><strong>Project-specific source:</strong> The Harvest of Hope project document supplied by the team is the source for this site’s project description, local problem context, objectives, planned system features, resources, budget, timeline, team roles, and targets.</p>
+        </div>
+      </section>
+    </article>
+
+    <section class="closing" id="closing">
+      <p class="section-kicker" style="color:#f7d8a1">Harvest of Hope · A system for growing at home</p>
+      <h2>Hope has room to grow—even here.</h2>
+      <p>Harvest of Hope brings together the knowledge, planning tools, and community support urban households need to explore growing food at home.</p>
+      <p>Want to help this idea take root? Join the movement by sharing an idea, asking how to get involved, or reaching out to the site administrator through the project team.</p>
+      <div class="closing-actions">
+        <a class="button" href="#contact">Contact or join the project ↓</a>
+        <a class="button" href="#index">Explore the project ↑</a>
+      </div>
+    </section>
+
+    <footer id="contact" aria-labelledby="footer-title">
+      <div class="footer-info">
+        <p class="section-kicker">Be part of the movement</p>
+        <h2 id="footer-title">Let’s grow this idea together.</h2>
+        <p>Use the form to join the project, share an idea, or ask to connect with the site administrator. We’ll prepare an email for you to review and send.</p>
+        <div class="footer-contacts" aria-label="Project contact details">
+          <a href="mailto:pr@harvestofhope.com">pr@harvestofhope.com</a>
+          <a href="tel:09558736876">0955 873 6876</a>
+        </div>
+      </div>
+      <form class="footer-contact-form" id="contact-form" action="mailto:pr@harvestofhope.com" method="post" enctype="text/plain">
+        <label for="contact-name">Your name
+          <input id="contact-name" name="name" type="text" autocomplete="name" required>
+        </label>
+        <label for="contact-email">Email address
+          <input id="contact-email" name="email" type="email" autocomplete="email" required>
+        </label>
+        <label class="footer-form-wide" for="contact-interest">I’d like to
+          <select id="contact-interest" name="interest" required>
+            <option value="" selected disabled>Choose how you’d like to take part</option>
+            <option value="Join the platform development team">Join the platform development team</option>
+            <option value="Start planting at home">Start planting at home</option>
+            <option value="Volunteer or support the project">Volunteer or support the project</option>
+            <option value="Contact the site administrator">Contact the site administrator</option>
+            <option value="Ask a question">Ask a question</option>
+          </select>
+        </label>
+        <label class="footer-form-wide" for="contact-message">Message
+          <textarea id="contact-message" name="message" rows="4" required></textarea>
+        </label>
+        <button class="button primary footer-form-wide" type="submit">Continue in email ↗</button>
+        <p class="footer-form-note">This form opens your email app; it does not send anything until you review and send the message. If it doesn’t open, use the email or phone links here.</p>
+        <p class="footer-form-status" id="contact-form-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="footer-bottom">
+        <span>Harvest of Hope · Online urban gardening system</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+  </main>
+    <script>
+      (() => {
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const splash = document.getElementById("sdg-splash");
+        const splashTrack = document.getElementById("sdg-splash-track");
+        const splashFocus = document.getElementById("sdg-splash-focus");
+        const splashFocusImage = document.getElementById("sdg-splash-focus-image");
+        const splashSkip = document.getElementById("sdg-splash-skip");
+        const marqueeTrack = document.getElementById("sdg-marquee-track");
+        const marqueeGroup = document.getElementById("sdg-marquee-group");
+        const goalImages = Array.from(marqueeGroup.querySelectorAll(".sdg-carousel-item"));
+        let splashFinished = false;
+
+        const finishSdgSplash = () => {
+          if (splashFinished) return;
+          splashFinished = true;
+          const shouldReturnFocus = splash.contains(document.activeElement);
+          splash.hidden = true;
+          splash.setAttribute("aria-hidden", "true");
+          document.body.classList.remove("sdg-splash-active");
+          document.querySelector(".site-head").inert = false;
+          document.querySelector(".sdg-carousel").inert = false;
+          document.querySelector("main").inert = false;
+          document.getElementById("side-index").inert = false;
+          window.removeEventListener("keydown", skipSdgSplashOnEscape);
+          if (shouldReturnFocus) {
+            document.querySelector(".wordmark").focus({ preventScroll: true });
+          }
+        };
+
+        const skipSdgSplashOnEscape = (event) => {
+          if (event.key === "Escape") finishSdgSplash();
+        };
+
+        const repeatedGroup = marqueeGroup.cloneNode(true);
+        repeatedGroup.removeAttribute("id");
+        repeatedGroup.setAttribute("aria-hidden", "true");
+        repeatedGroup.querySelectorAll("img").forEach((image) => {
+          image.alt = "";
+          image.removeAttribute("title");
+        });
+        marqueeTrack.appendChild(repeatedGroup);
+        marqueeTrack.classList.add("is-moving");
+
+        splashSkip.addEventListener("click", finishSdgSplash);
+        window.addEventListener("keydown", skipSdgSplashOnEscape);
+
+        if (reducedMotion) {
+          finishSdgSplash();
+        } else {
+          document.body.classList.add("sdg-splash-active");
+          document.querySelector(".site-head").inert = true;
+          document.querySelector(".sdg-carousel").inert = true;
+          document.querySelector("main").inert = true;
+          document.getElementById("side-index").inert = true;
+
+          const splashSequence = [
+            ...goalImages.slice(1),
+            goalImages[0],
+            goalImages[1]
+          ];
+
+          splashSequence.forEach((goalImage) => {
+            const tile = document.createElement("span");
+            tile.className = "sdg-splash-tile";
+            const image = goalImage.cloneNode();
+            image.alt = "";
+            image.removeAttribute("title");
+            tile.appendChild(image);
+            splashTrack.appendChild(tile);
+          });
+
+          Promise.all(goalImages.map((image) => image.decode()))
+            .then(async () => {
+              if (splashFinished) return;
+
+              const firstTile = splashTrack.firstElementChild;
+              const finalTile = splashTrack.lastElementChild;
+              const firstCenter = firstTile.offsetLeft + firstTile.offsetWidth / 2;
+              const finalCenter = finalTile.offsetLeft + finalTile.offsetWidth / 2;
+              const startLeft = window.innerWidth / 2 - firstCenter;
+              const finalLeft = window.innerWidth / 2 - finalCenter;
+              const carouselAnimation = splashTrack.animate(
+                [{ left: `${startLeft}px` }, { left: `${finalLeft}px` }],
+                { duration: 6500, easing: "linear", fill: "forwards" }
+              );
+
+              await carouselAnimation.finished;
+              if (splashFinished) return;
+
+              splashFocusImage.src = goalImages[1].src;
+              splashFocus.hidden = false;
+              splashFocusImage.style.width = `${finalTile.offsetWidth}px`;
+              const zoomAnimation = splashFocusImage.animate(
+                [
+                  { width: `${finalTile.offsetWidth}px` },
+                  { width: `${Math.min(window.innerWidth, window.innerHeight) * .82}px` }
+                ],
+                { duration: 1150, easing: "cubic-bezier(.72, 0, .24, 1)", fill: "forwards" }
+              );
+
+              await zoomAnimation.finished;
+              if (splashFinished) return;
+
+              const fadeAnimation = splash.animate(
+                [{ opacity: 1 }, { opacity: 0 }],
+                { duration: 500, easing: "ease-out", fill: "forwards" }
+              );
+              await fadeAnimation.finished;
+              finishSdgSplash();
+            })
+            .catch((error) => {
+              console.error("The SDG introduction could not load its icons; skipping it.", error);
+              finishSdgSplash();
+            });
+        }
+
+        const textBlocks = document.querySelectorAll(
+          ".hero-copy, .intro-note h2, .intro-note p:last-child, .story-section h2, .story-section > div > p, .closing h2, .closing > p"
+        );
+        const motionBlocks = [];
+
+        if (!reducedMotion) {
+          textBlocks.forEach((block) => {
+            const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+            const textNodes = [];
+            let wordCount = 0;
+
+            while (walker.nextNode()) {
+              const node = walker.currentNode;
+              if (!/\S/.test(node.nodeValue)) continue;
+              const words = node.nodeValue.match(/\S+/g);
+              wordCount += words ? words.length : 0;
+              textNodes.push(node);
+            }
+
+            if (!wordCount) return;
+
+            const words = [];
+            let wordIndex = 0;
+
+            textNodes.forEach((node) => {
+              const fragment = document.createDocumentFragment();
+              node.nodeValue.split(/(\s+)/).forEach((part) => {
+                if (!part || /^\s+$/.test(part)) {
+                  fragment.appendChild(document.createTextNode(part));
+                  return;
+                }
+
+                const word = document.createElement("span");
+                word.className = "scroll-word";
+                word.textContent = part;
+                word.dataset.order = String(wordIndex / Math.max(1, wordCount - 1));
+                words.push(word);
+                wordIndex += 1;
+                fragment.appendChild(word);
+              });
+              node.parentNode.replaceChild(fragment, node);
+            });
+
+            motionBlocks.push({ element: block, words });
+          });
+          document.body.classList.add("has-scroll-motion");
+        }
+
+        const sections = Array.from(document.querySelectorAll(".story-section, #closing"));
+        const cards = Array.from(document.querySelectorAll(".index-card"));
+        const sideIndex = document.getElementById("side-index");
+        const sideIndexLinks = document.getElementById("side-index-links");
+        const readingLabel = document.getElementById("reading-label");
+        const readingNumber = document.getElementById("reading-number");
+        const progressFill = document.getElementById("scroll-progress-fill");
+        const readingFill = document.getElementById("reading-progress-fill");
+        const revealTargets = document.querySelectorAll(".intro-note, .story-section, .closing");
+        let frameRequested = false;
+
+        const navigationLinks = cards.map((card) => {
+          const link = document.createElement("a");
+          const number = card.querySelector(".chapter-number").textContent.trim();
+          const title = card.querySelector("h3").textContent.trim();
+          link.href = card.getAttribute("href");
+          link.dataset.number = number;
+
+          const numberLabel = document.createElement("span");
+          numberLabel.textContent = number;
+          const titleLabel = document.createElement("span");
+          titleLabel.textContent = title;
+          link.append(numberLabel, titleLabel);
+          link.addEventListener("click", () => {
+            sideIndex.open = false;
+          });
+          sideIndexLinks.appendChild(link);
+          return link;
+        });
+
+        sideIndex.hidden = false;
+
+        if (!reducedMotion) {
+          if ("IntersectionObserver" in window) {
+            const revealContentObserver = new IntersectionObserver((entries, observer) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              });
+            }, {
+              threshold: .01,
+              rootMargin: `0px 0px ${Math.round(window.innerHeight * .18)}px 0px`
+            });
+
+            const cardObserver = new IntersectionObserver((entries, observer) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const card = entry.target;
+                card.classList.add("is-visible");
+                card.style.setProperty("--pop-delay", `${(cards.indexOf(card) % 4) * 65}ms`);
+                observer.unobserve(card);
+              });
+            }, { threshold: .01 });
+
+            revealTargets.forEach((target) => revealContentObserver.observe(target));
+            cards.forEach((card) => cardObserver.observe(card));
+          } else {
+            revealTargets.forEach((target) => target.classList.add("is-visible"));
+            cards.forEach((card) => card.classList.add("is-visible"));
+          }
+        }
+
+        function clamp(value, min, max) {
+          return Math.min(max, Math.max(min, value));
+        }
+
+        function updateFromScroll() {
+          frameRequested = false;
+          const viewportHeight = window.innerHeight;
+          const startLine = viewportHeight * .98;
+          const finishLine = viewportHeight * .78;
+
+          motionBlocks.forEach(({ element, words }) => {
+            const bounds = element.getBoundingClientRect();
+            const progress = clamp(
+              (startLine - bounds.top) / (bounds.height + startLine - finishLine),
+              0,
+              1
+            );
+            words.forEach((word) => {
+              const order = Number(word.dataset.order);
+              const revealed = clamp((progress - order + .12) / .12, 0, 1);
+              const bounce = Math.sin(revealed * Math.PI);
+              const scale = .72 + revealed * .28 + bounce * .2;
+              const rise = 5 * (1 - revealed) - bounce * 4;
+              word.style.setProperty("--word-opacity", String(.25 + revealed * .75));
+              word.style.setProperty("--word-scale", String(scale));
+              word.style.setProperty("--word-y", `${rise}px`);
+            });
+          });
+
+          const scrollableHeight = document.documentElement.scrollHeight - viewportHeight;
+          const pageProgress = scrollableHeight > 0
+            ? clamp(window.scrollY / scrollableHeight, 0, 1)
+            : 0;
+          progressFill.style.transform = `scaleX(${pageProgress})`;
+          readingFill.style.transform = `scaleX(${pageProgress})`;
+
+          const readingLine = viewportHeight * .42;
+          let currentSection = null;
+          sections.forEach((section) => {
+            if (section.getBoundingClientRect().top <= readingLine) currentSection = section;
+          });
+
+          cards.forEach((card) => card.removeAttribute("aria-current"));
+          navigationLinks.forEach((link) => link.removeAttribute("aria-current"));
+          if (currentSection) {
+            const kicker = currentSection.querySelector(".section-kicker");
+            const label = kicker ? kicker.textContent.trim() : currentSection.querySelector("h2").textContent.trim();
+            readingLabel.textContent = label;
+            const activeIndex = cards.findIndex((card) => card.getAttribute("href") === `#${currentSection.id}`);
+            if (activeIndex >= 0) {
+              cards[activeIndex].setAttribute("aria-current", "location");
+              navigationLinks[activeIndex].setAttribute("aria-current", "location");
+              readingNumber.textContent = navigationLinks[activeIndex].dataset.number;
+            } else {
+              readingNumber.textContent = "END";
+            }
+          } else if (document.getElementById("index").getBoundingClientRect().top <= readingLine) {
+            readingLabel.textContent = "Browse the chapters";
+            readingNumber.textContent = "00";
+          } else {
+            readingLabel.textContent = "Start reading";
+            readingNumber.textContent = "00";
+          }
+        }
+
+        function requestUpdate() {
+          if (frameRequested) return;
+          frameRequested = true;
+          window.requestAnimationFrame(updateFromScroll);
+        }
+
+        const contactForm = document.getElementById("contact-form");
+        const contactFormStatus = document.getElementById("contact-form-status");
+        contactForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const formData = new FormData(contactForm);
+          const interest = String(formData.get("interest"));
+          const subject = `Harvest of Hope — ${interest}`;
+          const message = [
+            `Name: ${String(formData.get("name")).trim()}`,
+            `Email: ${String(formData.get("email")).trim()}`,
+            `Interested in: ${interest}`,
+            "",
+            String(formData.get("message")).trim()
+          ].join("\n");
+
+          contactFormStatus.textContent = "Opening your email app. Review the message there and send it to contact the team.";
+          window.location.href = `mailto:pr@harvestofhope.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+        });
+
+        window.addEventListener("scroll", requestUpdate, { passive: true });
+        window.addEventListener("resize", requestUpdate);
+        requestUpdate();
+      })();
+    </script>
+</body>
+</html>
